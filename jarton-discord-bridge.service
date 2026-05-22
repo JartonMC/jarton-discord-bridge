@@ -1,0 +1,19 @@
+[Unit]
+Description=Jarton Discord -> announcements.json bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=jarton
+Group=jarton
+WorkingDirectory=/opt/jarton-discord-bridge
+EnvironmentFile=/etc/jarton-discord-bridge.env
+ExecStart=/opt/jarton-discord-bridge/.venv/bin/python /opt/jarton-discord-bridge/bridge.py
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
